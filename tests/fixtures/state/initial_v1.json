@@ -1,0 +1,101 @@
+{
+  "checksum": "43835587ad44c24a6d19a23ee8a2f7fc52e1853f37f160a929a340f156e490a8",
+  "economy": {
+    "gold": 0,
+    "items": {
+      "radish": 0,
+      "seed_radish": 6
+    }
+  },
+  "farm": {
+    "crops": [],
+    "expansion": {
+      "purchased_ids": []
+    },
+    "height": 3,
+    "tiles": [
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r0c0",
+        "unlocked": true,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r0c1",
+        "unlocked": true,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r0c2",
+        "unlocked": true,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r1c0",
+        "unlocked": true,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r1c1",
+        "unlocked": true,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r1c2",
+        "unlocked": true,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r2c0",
+        "unlocked": false,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r2c1",
+        "unlocked": false,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r2c2",
+        "unlocked": false,
+        "watered_today": false
+      }
+    ],
+    "width": 3
+  },
+  "orders": {
+    "active": [
+      "order_radish_01"
+    ],
+    "history": []
+  },
+  "recent_action_ids": [],
+  "save_id": "6485617d-72d8-42ee-9ccc-8cd52253e378",
+  "save_version": 1,
+  "schema_id": "yi_mu_xian_save",
+  "state_revision": 0,
+  "time": {
+    "day": 1
+  },
+  "weather": {
+    "enabled": false,
+    "id": "disabled"
+  }
+}

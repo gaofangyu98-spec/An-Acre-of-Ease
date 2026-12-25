@@ -1,0 +1,36 @@
+# Godot generated project data
+/.godot/
+.import/
+
+# Build and export output
+**/.preview/
+/build/
+/builds/
+/exports/
+*.pck
+*.exe
+
+# Logs and temporary files
+/logs/
+*.log
+*.tmp
+*.temp
+.tmp/
+
+# Local DSH / Windows recovery artifacts
+/.dsh-acl-recovery/
+
+# Local secrets and credentials
+密钥.txt
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

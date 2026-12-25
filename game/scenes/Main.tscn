@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://game/scripts/gameplay/game_controller.gd" id="1_main"]
+[ext_resource type="Script" path="res://game/scripts/gameplay/farm_view.gd" id="2_farm"]
+[ext_resource type="Script" path="res://game/scripts/ui/farm_hud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://game/scripts/ui/ledger_dialog.gd" id="4_dialog"]
+
+[node name="Main" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_main")
+
+[node name="Farm" type="Node2D" parent="."]
+position = Vector2(112, 68)
+scale = Vector2(1.875, 1.875)
+script = ExtResource("2_farm")
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="Interface"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_hud")
+
+[node name="ModalLayer" type="Control" parent="Interface"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("4_dialog")

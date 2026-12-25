@@ -1,0 +1,114 @@
+{
+  "checksum": "ece65e0c86f11864f3f872d7d53cb4d051f8b8595eda66ce34d9da2b5b9fd5e3",
+  "economy": {
+    "gold": 0,
+    "items": {
+      "radish": 0,
+      "seed_radish": 5
+    }
+  },
+  "farm": {
+    "crops": [
+      {
+        "crop_id": "radish",
+        "growth_days": 1,
+        "instance_id": "076ceee7-8a6e-4327-8c40-0bd226c914bb",
+        "planted_day": 1
+      }
+    ],
+    "expansion": {
+      "purchased_ids": []
+    },
+    "height": 3,
+    "tiles": [
+      {
+        "crop_instance_id": "076ceee7-8a6e-4327-8c40-0bd226c914bb",
+        "soil_state": "tilled",
+        "tile_id": "r0c0",
+        "unlocked": true,
+        "watered_today": true
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r0c1",
+        "unlocked": true,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r0c2",
+        "unlocked": true,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r1c0",
+        "unlocked": true,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r1c1",
+        "unlocked": true,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r1c2",
+        "unlocked": true,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r2c0",
+        "unlocked": false,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r2c1",
+        "unlocked": false,
+        "watered_today": false
+      },
+      {
+        "crop_instance_id": null,
+        "soil_state": "untilled",
+        "tile_id": "r2c2",
+        "unlocked": false,
+        "watered_today": false
+      }
+    ],
+    "width": 3
+  },
+  "orders": {
+    "active": [
+      "order_radish_01"
+    ],
+    "history": []
+  },
+  "recent_action_ids": [
+    "e82418e7-1bfe-4a32-85e6-000000000001",
+    "e82418e7-1bfe-4a32-85e6-000000000002",
+    "e82418e7-1bfe-4a32-85e6-000000000003",
+    "e82418e7-1bfe-4a32-85e6-000000000004",
+    "e82418e7-1bfe-4a32-85e6-000000000005"
+  ],
+  "save_id": "6485617d-72d8-42ee-9ccc-8cd52253e378",
+  "save_version": 1,
+  "schema_id": "yi_mu_xian_save",
+  "state_revision": 5,
+  "time": {
+    "day": 2
+  },
+  "weather": {
+    "enabled": false,
+    "id": "disabled"
+  }
+}
