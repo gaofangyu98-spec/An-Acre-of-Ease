@@ -1,0 +1,66 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://game/scripts/gameplay/world_controller.gd" id="1_world"]
+[ext_resource type="Script" path="res://game/scripts/gameplay/world_map.gd" id="2_map"]
+[ext_resource type="Script" path="res://game/scripts/gameplay/world_farm.gd" id="3_farm"]
+[ext_resource type="Script" path="res://game/scripts/gameplay/world_player.gd" id="4_player"]
+[ext_resource type="Script" path="res://game/scripts/ui/world_hud.gd" id="5_hud"]
+[ext_resource type="Script" path="res://game/scripts/ui/world_dialog.gd" id="6_dialog"]
+
+[sub_resource type="CircleShape2D" id="Circle_player"]
+radius = 16.0
+
+[node name="WorldMain" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_world")
+
+[node name="Map" type="StaticBody2D" parent="."]
+script = ExtResource("2_map")
+
+[node name="Farm" type="Node2D" parent="."]
+script = ExtResource("3_farm")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(544, 480)
+motion_mode = 1
+script = ExtResource("4_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("Circle_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+centered = false
+offset = Vector2(-32, -54)
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+process_callback = 0
+limit_left = 0
+limit_top = 0
+limit_right = 1536
+limit_bottom = 1024
+
+[node name="Interface" type="CanvasLayer" parent="."]
+
+[node name="HUD" type="Control" parent="Interface"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_hud")
+
+[node name="ModalLayer" type="Control" parent="Interface"]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("6_dialog")
