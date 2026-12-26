@@ -2,37 +2,37 @@
 
 ```yaml
 project: 一亩闲
-version: v0.1.0
-context_revision: 9
+version: v0.2.0
+previous_version: v0.1.0 (已验收、提交并推送)
+context_revision: 13
 sync_status: ready
 editor: 4.8.stable.official.6b1d9928d
-save_backend_target: Godot 原生安全换档，见 D-017；统一回归、真实窗口自动化试玩和最终 R2 本地交付冒烟通过
-goal: 本地 Windows x86_64 中文可玩版
 stage: 5/5
-phase: v0.1.0 最终本地交付验收完成；按版本授权 Git 提交与推送
-authorization: 用户已授权每个完成版本保留原始提交粒度并推送到指定远程；禁止 squash/rebase
+phase: v0.2.0 已验收、已提交并按原始粒度逐个推送
+v020_package: build/release-v0.2.0-20261226-033232-01ad28d0
+v010_commit: 925085fe1e6364dad4c8c0fff9780a82977eaf4a
+v010_final_package: build/release-v0.1.0-r2-20261225-225327-be32f2e5
+save_version: 1
+real_save_integration: true
+playable_verified: true
+playable_verification_scope: v0.2 同一 Windows 主机包外隔离可见窗口已验证真实按键农务、重启字节一致和监测范围内无非预期写入；不等同真人试玩或真正干净机器
 git_write_authorized: true
 git_remote_target: https://github.com/gaofangyu98-spec/An-Acre-of-Ease
-real_save_integration: true
-real_save_scope: isolated APPDATA and visible Windows export verified; clean-machine check remains outside scope
-playable_verified: true
-playable_verification_scope: visible export automation completed two rounds, order/sale, expansion, refill and restart; final R2 package independently launched twice with exact save recovery; human manual play remains outside scope
-v010_final_package: build/release-v0.1.0-r2-20261225-225327-be32f2e5
 ```
 
-**目标**：首屏进入田园，连续完成两轮、订单或直售、扩建、继续种植并可重启恢复。总控在授权内持续推进，不逐步等待用户确认。禁止另行发布、Git 写入、删文件、改存档格式、读密钥或碰玩家存档。
+## 当前结果和下一步
 
-## 从这里恢复
+- 阶段 1–5 已通过。轻量俯视地图、角色移动、碰撞、镜头、邻近农务、两轮经济、订单/直售、扩建和九格可达均有隔离证据；统一回归 674 项、原生 I/O 34 项均无失败，P0/P1/P2/P3 产品缺陷均为 0。
+- [第二版四文件包](../build/release-v0.2.0-20261226-033232-01ad28d0/) 已冻结，不重打包；QA 以同一最终 EXE 完成 9 个真实物理输入、`r0c0` 锄地/播种/浇水、`revision=3` 重启字节一致和监测范围内无非预期写入。v0.1 R2 哈希保持不变。
+- Release 已把实测 v0.2 配置模板保存到 `tools/v020/`，默认隔离构建不依赖临时 tabfix 副本。v0.2.0 已按用户授权保留三笔提交原始粒度并逐个推送到 `origin/main`；未执行标签、Release、删除或密钥操作。
+- 正常存档、日志和缓存均位于专用包外隔离运行区；写入监测不扩展为整机零写入结论。保留同一主机、自动化输入、非真人试玩、非干净机器及断电/磁盘满/长期占锁等边界。
 
-1. 读 [协作规则](../AGENTS.md) 和本页；[交接](HANDOFF.md)、[问题](ISSUES.md) 的 `context_revision` 必须与这里相同，且本页为 `ready`。不同步时由总控核实并修复，不按旧指令改文件。进度号不是存档版本。
-2. 用群目标、成员活动、已返回的证据和实际文件确认哪一步已做、谁在写；按 TASK-ID 找交接，不重派正在运行的任务，不靠私聊记忆推断。若原任务已意外结束，仅续做未完成部分。总控发布新修订时先标 `updating`、最后发布 `ready`。
-3. 需要时查 [任务与所有权](TASKS.md)、[可玩标准](PROJECT.md)、[状态协议](STATE.md)、[验收门槛](ROADMAP.md)、[决策](DECISIONS.md)。测试只使用隔离项目；未经运行或导出不标通过。
+## 恢复顺序
 
-## 交付事实与分工
+1. 读 [协作规则](../AGENTS.md)、本页、[交接](HANDOFF.md)、[问题](ISSUES.md)，确认三份 `context_revision` 相同且本页为 `ready`。修订号不是游戏进度或存档版本。
+2. 核对群目标、成员活动、作业、实物与 Git；运行中的任务不重派。仅总控可按 [D-013](DECISIONS.md) 修复不同步记录，先 `updating`，最后发布 `ready`。
+3. 查 [任务与所有权](TASKS.md)、[项目](PROJECT.md)、[协议](STATE.md)、[路线](ROADMAP.md)。只在白名单隔离副本、独立用户目录和包外日志下运行；按版本统一回归，仅对明确缺口定向复测。
 
-- TASK-001 至 TASK-005 已完成；Godot `4.8.stable.official.6b1d9928d` Standard、同版模板、状态层、原生安全保存、锁、故障夹具、中文客户端闭环和 26 个占位资源均有可追溯证据。
-- TASK-006 里程碑统一回归已完成：状态 `1665/0`、QA 状态 `664/0`、客户端契约 `21/0`、原生 Windows I/O `31/0`；两条经济路线、两轮生长、扩建、三种窗口尺寸和 PCK 白名单均通过。
-- TASK-006-PLAY-R5-GUI-FOLLOWUP 已完成：真实可见窗口使用 91 组 Win32 输入完成两轮种植、订单/直售、扩建、第三行补种和两次重启；最终 `revision=69/day=5/gold=15/seeds=0/unlocked=9`，P0/P1 为 0。
-- TASK-007 R2 最终包已完成并独立验收：`build/release-v0.1.0-r2-20261225-225327-be32f2e5` 递归 4 文件、0 子目录、0 禁入项；QA 在包外全新隔离环境启动两次，退出码 `0/0`，生成并校验三槽存档，重启前后 11 个根字段和字节完全一致。
-- TASK-008 总控验收已完成；R2 是唯一最终本地交付对象。Git 写入仍未授权；未来若授权，按 D-018 保留本地原始提交粒度，不 squash 或合并。测试节奏按 D-019：完成大版本后统一回归，小改动不重复跑整套。
-- v0.2.0 目前仅完成只读方案评审，未修改代码、资源、配置、存档格式或基线文档；待用户后续授权/阶段安排后再启动实现。
+## 冻结历史
+
+v0.1.0 的固定九宫格原型已完成 TASK-001 至 TASK-008，证据见 [R8](HANDOFF.md) 与 [R2 交付包](../build/release-v0.1.0-r2-20261225-225327-be32f2e5/)。其 91 组 Win32 输入和两次恢复仅对应 v0.1.0，不沿用为第二版的窗口证据。

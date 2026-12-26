@@ -1,6 +1,43 @@
 # 《一亩闲》交接记录
 
-context_revision: 9
+context_revision: 13
+
+## R13 · v0.2.0 阶段 5：已验收、已提交并逐个推送
+
+- **版本结论**：v0.2.0 阶段 5 已通过，总控宣布版本验收完成。用户确认后按原始粒度完成三笔本地提交并按顺序推送到 `origin/main`；未 squash、未 rebase、未合并、未打标签、未发布、未删除。
+- **提交顺序**：`069201d8bc7560ab085c3f25760c3e6b5360abd7` `feat(v0.2.0): add explorable farm world` → `152a30c62ac5bc954fa5cd787d3c9e05337925fe` `test(v0.2.0): add isolated QA and reproducible build` → 本 R13 文档收口提交。前两笔已确认 `HEAD=origin/main`，第三笔随后按同一顺序推送。
+- **范围**：第一笔包含 WorldMain、客户端地图/移动/交互脚本和 26 张 v0.2 占位资源；第二笔包含 QA 隔离回归/窗口审计脚本、测试说明、源码配置模板和隔离构建脚本。构建产物、日志和隔离证据未入 Git。
+
+## R12 · v0.2.0 阶段 5：总控验收证据齐全，待 Git 收口（历史）
+
+- **阶段结论**：阶段 1–5 的实现、统一回归、最终包独立冒烟、真实输入补证、持续写入监测和源码可复建性核对均已通过；P0/P1/P2/P3 产品缺陷为 0。总控已具备按用户授权提交/推送 v0.2.0 的条件，Git 写入尚未执行。
+- **冻结实物**：[第二版目录](../build/release-v0.2.0-20261226-033232-01ad28d0/) 只含 EXE、PCK、中文说明、[MANIFEST](../build/release-v0.2.0-20261226-033232-01ad28d0/MANIFEST-SHA256.txt)：递归 4 文件、0 子目录、0 非允许文件。EXE 104403968 字节，SHA-256 `64c896673d56d7a124628ba8ce5a9db615c096891317eb151e7c5ebe0ab340fd`；PCK 215976 字节，SHA-256 `3ec0b6dae50a9a16f979a73793030f545e030c1b737e813eb66c8d077b6fd20b`。与阶段 4 里程碑二进制一致，禁止重打包或向包内写入测试结果。
+- **PCK 只读复核**：总控解析非加密 GDPC v4 索引 `entries=155, unique=155, forbidden=0, unexpected=0, indexEnd=215976`；未改动 PCK。MANIFEST 的封包时刻 `pck_internal_resource_scan=not_run` 保持原样，不被事后检查改写。
+- **TASK-024-V020-QA-FINAL-SMOKE**：[QA 汇总](../build/isolated/v020-final-qa-20261226-035400-fefb3211/TASK-024-final-smoke-summary.json) 已证明最终包两次可见窗口启动、退出码 0/0、初始三槽存档落盘、11 个根字段和原始字节一致；三种窗口原图及中文游戏内 UI 已保存。OS 标题栏空值不被当作中文标题证据。
+- **TASK-024-QA-IO-INPUT**：[审计摘要](../build/isolated/v020-final-audit-e83e01935ac5/TASK-024-QA-IO-INPUT-summary.json)、[输入记录](../build/isolated/v020-final-audit-e83e01935ac5/input-sendinput-records.json)、[重启对比](../build/isolated/v020-final-audit-e83e01935ac5/restart-compare.json)、[持续监测事件](../build/isolated/v020-final-audit-e83e01935ac5/write-monitor-events.json) 已通过：完整 x64 `INPUT` 大小 40；9 个 keydown/keyup 均 `SendInput=1`，每次前台 PID 等于本次游戏 PID；`r0c0` 已锄地、播种、浇水，`seed_radish=5`、`state_revision=3`。第二次启动后存档 1673 bytes，SHA-256 `14186f01913cdf0586155fee7ca5aa015f136b5ea169c67f596f094ae107b425`，文本/字节、11 根字段、save_id、checksum、revision 均一致；退出码 0/0。
+- **写入范围**：持续监测记录 262 个文件系统事件、145 个唯一路径变化，`unexpected_event_count=0`，最终包和 v0.1 R2 指纹均未变化。监测覆盖项目根递归范围并分类最终包、R2、审计隔离区及隔离容器元数据；不能扩展为整机零写入结论。存档、日志、shader cache 均位于专用隔离运行区。
+- **TASK-024-RELEASE-SOURCE**：[源码配置模板](../tools/v020/project.godot.in) 与 [导出模板](../tools/v020/export_presets.cfg.in) 已入库路径；默认 [隔离构建脚本](../tools/build-v020-isolated.ps1) 不再依赖 `build/isolated/v020-release-tabfix-*`。两份模板分别与阶段 4 实测配置 SHA-256 完全一致：`9CAFA521DD30B476AFA824F4C2BB5742127DBD84E94BCBA2B678C730F0C3FC9A`、`8A206E2B6C6149C8285F872DB94E4B869A4A0FAF17E2734434C973693C26B704`；PowerShell 解析 0 错误，默认无 `-Export` 预检退出码 0。
+- **R2 基线**：[v0.1 R2](../build/release-v0.1.0-r2-20261225-225327-be32f2e5/) 仍为 4 文件、0 子目录，EXE/PCK SHA-256 `24a683fa06058fe2cc99a98abcd3f5851e6a57eef9281636e7f70b91a1c66e7f` / `424c3b54427b595d0ae05c92720a967f95c5563fafd37f23be3a98519bfd82aa`，总控复核 `R2_CHANGED=False`。
+- **已知边界**：自动化可见窗口不等同真人手动试玩；同一 Windows 主机的隔离环境不等同真正干净机器；断电、磁盘耗尽、杀毒软件长期占锁未覆盖；Godot 根证书仓库警告仍是已知非阻断环境边界。
+
+## R11 · v0.2.0 阶段 5：最终包复核，尚未放行（历史）
+
+- **冻结实物**：[第二版目录](../build/release-v0.2.0-20261226-033232-01ad28d0/) 只含 EXE、PCK、中文说明、[MANIFEST](../build/release-v0.2.0-20261226-033232-01ad28d0/MANIFEST-SHA256.txt)。EXE 104403968 字节 `64c896673d56d7a124628ba8ce5a9db615c096891317eb151e7c5ebe0ab340fd`；PCK 215976 字节 `3ec0b6dae50a9a16f979a73793030f545e030c1b737e813eb66c8d077b6fd20b`；与阶段 4 对应。README、MANIFEST 的状态说明是封包时刻记录。禁止以旧开发包替换或往包内写入测试结果。
+- **TASK-020/021**：26 张[原创资源](../assets/placeholders/v020/manifest.md)、内存兼容 37/0、客户端 52/0、网格 25/0、[场景监测 56/0](../build/isolated/v020-system-review-2b2c7e743ac1/scene-03/logs/world-review.log)。方向键与 WASD 归一化 160 px/s；80 px 含边界，按距离平方、前/侧/后、tile_id 排序。锁地只提示；E/空格按下沿，鼠标仅转向辅助。Tab 已修正为 KEY_TAB 4194306，输入探针 11/0。
+- **TASK-022/023**：串行键盘模拟两轮、订单、买卖、扩建、九格可达，独立位移 24/0；QA 准备 645/0。正式[统一回归摘要](../build/isolated/v020-qa-milestone-c309c68f2f8f/.v020-milestone-output-20261226-030028-67d2f9446f38/v020-milestone-summary.json) 对应场景 674/0、Windows I/O 34/0。System 覆盖旧档、备份、暂存确认、未来版本及跨进程互斥。完整经济路线是场景自动化，不是可见窗口手动试玩。
+- **TASK-024**：[QA 汇总](../build/isolated/v020-final-qa-20261226-035400-fefb3211/TASK-024-final-smoke-summary.json)、[重启对比](../build/isolated/v020-final-qa-20261226-035400-fefb3211/run-01/final-restart-compare.json)、[实际 SaveCodec 日志](../build/isolated/v020-final-qa-20261226-035400-fefb3211/codec-runtime-latest/APPDATA/Godot/app_userdata/一亩闲/logs/godot.log)、[960×540 原图](../build/isolated/v020-final-qa-20261226-035400-fefb3211/run-01/world-960x540.png)。两次退出 0/0，初始档 1421 字节，11 键、save_id、checksum、revision=0 和字节相同；v0.1 R2 文件数及全部四个哈希与基线一致。标题栏空值不代替中文 UI 的截图证据。
+- **TASK-024-QA-IO-INPUT**：QA 仅改 `tests/qa/`、`docs/test/` 和全新 `build/isolated/v020-final-audit-<唯一后缀>/`。只补同一最终 EXE 的可见窗口按键结果、变更档重启及写入监测，保留原记录。写入仅限隔离区；按实际监测范围报告。更新 QA 文档中的构建入口，不依赖已过期的临时目录。
+- **TASK-024-RELEASE-SOURCE**：Release 仅改 `tools/` 及独占全新隔离证据目录。保留根工程，固化经实测的配置并使构建默认不依赖历史副本；复核与里程碑及 R2 的关系。只做源配置与脚本核对，不改包、不重新导出。可与 QA 并行。
+- **TASK-025**：总控收齐补证后复核白名单、文档与推送。Git、清理和放行均不由专业成员执行。清理必须保护两个交付包、有效证据、唯一源码和工具链。
+
+## R10 · v0.2.0 契约冻结与工程基础启动（历史）
+
+- v0.1.0 已完成总控验收，并以提交 `925085fe1e6364dad4c8c0fff9780a82977eaf4a` 推送到 `origin/main`；R2 最终包保持独立且不受 v0.2.0 修改影响。
+- v0.2.0 目标冻结为单张 24×16、1536×1024 px 俯视角地图；出生点 `(8,7)`、面朝右；农田逻辑 ID 映射到 `(10,7),(12,7),(14,7)`、`(10,8),(12,8),(14,8)`、`(10,9),(12,9),(14,9)`；移动速度建议 160 px/s，初始交互半径 80 px。
+- v0.2.0 保持 v1 存档 11 个根字段、`save_version=1`、checksum、三槽路径和现有动作；位置、朝向、碰撞、Camera、动画帧和当前目标均为客户端瞬态，不写存档。移动不增加 `state_revision`，不触发保存。
+- 阶段 1 已分派：Designer 冻结地图/交互契约；System 建立 v1 兼容夹具入口；Art 制作 `assets/placeholders/v020/` 占位资源；Release 准备独立 InputMap、WorldMain 路径和 v0.2 导出预设。四项可并行，禁止改 v0.1 R2。
+- v0.2.0 只在 `build/isolated/v020-<唯一后缀>/` 和包外隔离 APPDATA/TEMP 中运行；不加入钓鱼、采集、NPC、多地图、多作物、天气、体力、正式美术或房屋室内。
+- 当前 R10 快照已由总控复核并发布 `ready`，允许阶段 1 的既定任务开始写入各自独占目录；四项报告收齐后再由总控复核阶段 1 是否通过。未经统一回归不得宣称 v0.2.0 可玩或验收。
 
 ## R9 · v0.1.0 Git 提交授权与基线准备
 

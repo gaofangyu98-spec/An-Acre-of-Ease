@@ -1,4 +1,4 @@
-# v0.1.0 任务清单
+# v0.2.0 任务清单（含 v0.1.0 历史任务）
 
 > 任务必须先冻结依赖和目录边界，再实现。未获用户授权不得执行 Git 写操作、发布操作或删除文件。完整回归按版本里程碑集中执行；未来若获得 Git 写入授权，保留本地提交原始粒度，禁止 squash 或合并多个提交。
 
@@ -43,6 +43,37 @@
 | TASK-007-VERIFY | YiMuXian-Release | 已完成（R8 R2 最终本地包） | 最终 Windows x86_64 包、玩法说明、清单和隔离/新目录检查 |
 | TASK-007-FINAL-QA-SMOKE-R2 | YiMuXian-QA | 已完成（PASS，P0/P1=0） | R2 包外隔离启动、落盘、重启和清洁目录冒烟 |
 | TASK-008-MASTER-ACCEPTANCE | YiMuXian-Master | 已完成（R8，v0.1.0 已验收） | 总控核对最终交付证据并决定 v0.1.0 验收 |
+
+## v0.2.0 已登记任务
+
+| TASK-ID | 负责人 | 状态 | 目标 |
+|---|---|---|---|
+| TASK-020-DESIGN-FREEZE | YiMuXian-Designer | 完成 | 24×16、80 px、距离/朝向/tile_id 排序 |
+| TASK-020-SYSTEM-COMPAT | YiMuXian-System | 完成 | v1 兼容探针 37/0，移动不落盘 |
+| TASK-020-ART-V020-PLACEHOLDER | YiMuXian-Art | 完成 | 26 张 v020 原创占位和图集约定 |
+| TASK-020-RELEASE-INPUT-BUILD-BASE | YiMuXian-Release | 完成 | 阶段 2 修正 Tab，实际输入映射 11/0 |
+| TASK-021-CLIENT-WORLD-LOOP | YiMuXian-Client | 完成 | 地图、玩家、碰撞、Camera2D 和邻近交互 |
+| TASK-022-V020-INTEGRATION | YiMuXian-Client | 完成 | 串行场景验证两轮、手账、订单、扩建和输入锁 |
+| TASK-023-V020-QA-MILESTONE | YiMuXian-QA | 完成 | 隔离回归 674/0、Windows I/O 34/0；窗口实效补证见下 |
+| TASK-024-V020-RELEASE-PACKAGE | YiMuXian-Release | 已完成（冻结实物） | 与里程碑 EXE/PCK 一致，说明和 MANIFEST 在内共 4 文件 |
+| TASK-024-V020-QA-FINAL-SMOKE | YiMuXian-QA | 已完成（PASS） | 包外启动、落盘、重启字节一致；中文 UI 已见 |
+| TASK-024-QA-IO-INPUT | YiMuXian-QA | 已完成（PASS） | 完整 x64 输入、真实农务效果、变更档重启和持续写入监测 |
+| TASK-024-RELEASE-SOURCE | YiMuXian-Release | 已完成（PASS） | `tools/` 固化已测配置，默认构建不依赖临时副本，复核最终包 |
+| TASK-025-V020-MASTER-ACCEPTANCE | YiMuXian-Master | 已完成（v0.2.0 已验收、已提交并推送） | 汇总证据、同步 R13、按授权逐次提交推送并决定验收 |
+
+### TASK-025 验收证据摘要
+
+- 最终包：4 文件、0 子目录、0 非允许项；EXE/PCK 哈希与 MANIFEST 一致；PCK 完整索引只读解析 155 项，禁入项 0。
+- QA 补证：`INPUT_SIZE=40`、`INPUT_ALL_SUCCESS=True`、`FIRST_SAVE_REVISION=3`、`r0c0=tilled/crop/watered`、重启 `exact_bytes=True`、`WATCH_EVENTS=262`、`WATCH_UNEXPECTED=0`、`PACKAGE_CHANGED=False`、`R2_CHANGED=False`。
+- Release 补证：两份 `tools/v020/*.in` 模板与阶段 4 实测配置逐字节哈希一致；脚本解析 0 错误，默认无 `-Export` 预检退出码 0；不重打包。
+- v0.1 R2 4 文件、0 子目录及 EXE/PCK 哈希不变。v0.2.0 已完成三笔提交并逐个推送；不执行标签、GitHub Release、删除或密钥操作。
+
+### v0.2.0 执行边界
+
+- v0.1 R2 包、Main.tscn 和提交 `925085fe1e6364dad4c8c0fff9780a82977eaf4a` 不得修改或覆盖；v0.2 仅使用隔离副本、APPDATA/TEMP 和构建目录。
+- 移动、位置、朝向、Camera、动画帧和当前交互目标是客户端瞬态；不得增加 v1 存档字段或静默迁移。
+- 工程配置由 Release 独占，场景和客户端脚本由 Client 独占，资源由 Art 独占，测试由 QA 独占；冲突立即交总控。
+- 完整回归在 v0.2.0 里程碑产物齐备后集中执行；定向自检不替代统一回归。
 
 ### 本地试玩的执行边界
 
@@ -138,4 +169,4 @@
 
 ## Git 与发布授权边界
 
-当前已获得按完成版本提交并推送的授权；本地仍需记录真实提交顺序，远端逐个保留对应提交。当前 v0.1.0 可执行 `git init`、远程绑定、commit 和 push；不得执行 squash、rebase、标签、GitHub Release、删除或密钥相关操作。任何 Agent 不得读取或提交 `密钥.txt`。
+v0.1.0 已提交并推送。按 D-021，完成的版本由总控核对用户授权、逐个提交并按顺序推送；不 squash、不 rebase、不合并提交。版本授权不包含打标签或发布；后续清理按确认清单单独执行。任何 Agent 不得读取或提交 `密钥.txt`。
